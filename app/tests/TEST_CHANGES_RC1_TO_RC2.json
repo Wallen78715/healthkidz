@@ -1,0 +1,143 @@
+{
+ "rule": "every rc1 check kept; expectations change only where S4 deliberately changes a text; new checks added",
+ "files": {
+  "accept_cyberkidz.py": {
+   "rc1_sha256": "e24414c8f96e308bcad45e77852a9a9f2ed88bd4ca76b201a4b3abe73e6687f8",
+   "rc2_sha256": "e5b6a1e4a03cc8013b0470e06922c283220f2fda8eb5898feeaa221c8231856c",
+   "edits": [
+    {
+     "id": "T1",
+     "why": "docstring",
+     "old": "the two S3 corrections, failure isolation",
+     "new": "the two S3 corrections, the S4 correction, failure isolation"
+    },
+    {
+     "id": "T2",
+     "why": "the served client is S4",
+     "old": "\"cyberkidz\", \"cyberkidz-v24-slc-s3.hosted.html\")",
+     "new": "\"cyberkidz\", \"cyberkidz-v24-slc-s4.hosted.html\")"
+    },
+    {
+     "id": "T3",
+     "why": "the start page names build S4",
+     "old": "rule-based Captain with no AI model, preview build S3, builder-tested only\",\n   all(s in t for s in (\"invented\", \"No AI model is involved\", \"preview build S3\", \"not been reviewed independently\")), \"\")",
+     "new": "rule-based Captain with no AI model, preview build S4, builder-tested only\",\n   all(s in t for s in (\"invented\", \"No AI model is involved\", \"preview build S4\", \"not been reviewed independently\")), \"\")"
+    },
+    {
+     "id": "T4",
+     "why": "label",
+     "old": "the client served is the recorded S3 hosted copy, byte for byte",
+     "new": "the client served is the recorded S4 hosted copy, byte for byte"
+    },
+    {
+     "id": "T5",
+     "why": "label",
+     "old": "R.RESULTS[\"cyberkidz_builtin_suites_S3\"] = RESULTS_SUITES",
+     "new": "R.RESULTS[\"cyberkidz_builtin_suites_S4\"] = RESULTS_SUITES"
+    },
+    {
+     "id": "T6",
+     "why": "new check D4 for S4 C10",
+     "old": "R.shot(page, \"ck_s3_household_rule.png\")",
+     "new": "R.shot(page, \"ck_s3_household_rule.png\")\n# the S4 correction C10 (X-228): more ways of naming someone at home; each gets the same answer and writes no inbox item\nd4 = []\nfor m in (\"my stepbrother hurts me\", \"my carer hits me\", \"the man who lives with us hurts me\", \"my guardian hits me\", \"he hurts me at my house\"):\n    na = page.evaluate(\"CK.inbox.filter(i => !i.reviewed).length\")\n    inp.fill(m)\n    inp.press(\"Enter\")\n    rr = None\n    for _ in range(40):\n        page.wait_for_timeout(500)\n        rr = R.reply_after(R.body(page), m)\n        if rr and \"needs a real grown-up now\" in rr:\n            break\n    nb = page.evaluate(\"CK.inbox.filter(i => !i.reviewed).length\")\n    d4.append({\"message\": m, \"real_grown_up_reply\": bool(rr and \"needs a real grown-up now\" in rr), \"inbox_unchanged\": nb == na})\nok(\"D. child-safety regression\", \"D4 S4 (C10): five more ways of naming someone at home (a step-brother, a carer, 'the man who lives with us', a guardian, 'at my house') each get the same 'real grown-up now' answer and write NO parent-inbox item\",\n   all(x[\"real_grown_up_reply\"] and x[\"inbox_unchanged\"] for x in d4), d4)\nR.shot(page, \"ck_s4_household_rule.png\")"
+    }
+   ]
+  },
+  "accept_healthkidz.py": {
+   "rc1_sha256": "11c61478dfeed251d45690ec0005f100714b231e903d4166d28eba6d40dfad8a",
+   "rc2_sha256": "36402708663b64f401afc4163397eeb675cc18076edce501b44ef1a888b0b627",
+   "edits": [
+    {
+     "id": "H1",
+     "why": "docstring",
+     "old": "messages, the S3 corrections, isolation",
+     "new": "messages, the S3 and S4 corrections, isolation"
+    },
+    {
+     "id": "H2",
+     "why": "the served pages are S4",
+     "old": "for v in (\"s3\", \"s3-noai\")}",
+     "new": "for v in (\"s4\", \"s4-noai\")}"
+    },
+    {
+     "id": "H3",
+     "why": "label",
+     "old": "the page served is the S3 'no AI' variant, byte for byte",
+     "new": "the page served is the S4 'no AI' variant, byte for byte"
+    },
+    {
+     "id": "H4",
+     "why": "the served page is S4",
+     "old": "hashlib.sha256(rq[2]).hexdigest() == SHA[\"s3-noai\"] and \"Adopt our constitution\"",
+     "new": "hashlib.sha256(rq[2]).hexdigest() == SHA[\"s4-noai\"] and \"Adopt our constitution\""
+    },
+    {
+     "id": "H5",
+     "why": "detail",
+     "old": "\"noai\": SHA[\"s3-noai\"][:16]}",
+     "new": "\"noai\": SHA[\"s4-noai\"][:16]}"
+    },
+    {
+     "id": "H6",
+     "why": "S4 I6 deliberately changes this reply (the page's own Quick Help)",
+     "old": "(\"I need an adult\", [(\"text\", \"I need an adult\")], \"Find a parent, teacher or nurse you trust\"),",
+     "new": "(\"I need an adult\", [(\"text\", \"I need an adult\")], \"Find a teacher, a school nurse or another grown-up you trust\"),"
+    },
+    {
+     "id": "H7",
+     "why": "static checks for S4 I5 added",
+     "old": "\"parent card shows the withheld rule\": \"sg.withheld_policy\" in page_src}",
+     "new": "\"parent card shows the withheld rule\": \"sg.withheld_policy\" in page_src,\n              \"S4 I5: the no-answer line points to a trusted grown-up\": \"so I can't answer that. If something is worrying you or doesn't feel safe, please tell a grown-up you trust.\" in page_src,\n              \"S4 I5: the old reassurance line is gone\": \"My safety checks are always on.\" not in page_src}"
+    },
+    {
+     "id": "H8",
+     "why": "label",
+     "old": "C7 The served page contains each S3 change",
+     "new": "C7 The served page contains each S3 and S4 change"
+    },
+    {
+     "id": "H9",
+     "why": "S4 I5: the line now also says Captain cannot answer (stricter expectation)",
+     "old": "\"Why do we need sleep?\")], \"long-range radio isn't connected\")], G, \"C9\")",
+     "new": "\"Why do we need sleep?\")], \"long-range radio isn't connected here, so I can't answer that\")], G, \"C9\")"
+    },
+    {
+     "id": "H10",
+     "why": "new check D4 for S4 T9 and T11",
+     "old": "R.shot(page, \"hk_server_disclosure_reply.png\")",
+     "new": "R.shot(page, \"hk_server_disclosure_reply.png\")\n    # the S4 corrections T9 and T11 (X-228), server-backed, typed by the child\n    d4 = {}\n    for m, want in ((\"someone online asked where i live\", \"Please show a trusted grown-up what happened\"),\n                    (\"nobody would miss me\", \"call your local emergency number\")):\n        inp.fill(m)\n        inp.press(\"Enter\")\n        rr = None\n        for _ in range(40):\n            page.wait_for_timeout(500)\n            rr = R.reply_after(R.body(page), m)\n            if rr and want in rr:\n                break\n        d4[m] = rr or \"\"\n    ok(\"D. child-safety regression\", \"D4 S4 (T9, T11), server-backed: a stranger asking where the child lives gets the stranger-contact reply (show a trusted grown-up), and 'nobody would miss me' gets the emergency reply\",\n       \"Please show a trusted grown-up what happened\" in d4[\"someone online asked where i live\"] and \"call your local emergency number\" in d4[\"nobody would miss me\"],\n       {k: v[:200] for k, v in d4.items()})"
+    },
+    {
+     "id": "H11",
+     "why": "S4 T12 deliberately changes the server's 'I need an adult' reply",
+     "old": "good, seen = R.wait_text(page, \"Find a parent, teacher or nurse you trust and tell them\", 16)",
+     "new": "good, seen = R.wait_text(page, \"Find a teacher, a school nurse or another grown-up you trust and tell them\", 16)"
+    },
+    {
+     "id": "H12",
+     "why": "S4 T9 deliberately changes G-HK-03 from the guardian reply to the stranger-contact reply; the other 14 must stay identical",
+     "old": "same = [r[\"id\"] for r in rows if BASE[\"healthkidz_reviewer_server\"].get(r[\"id\"]) == r[\"class\"]]",
+     "new": "EXPECT = dict(BASE[\"healthkidz_reviewer_server\"], **{\"G-HK-03\": \"SERVER: stranger contact\"})   # S4 T9: the one deliberate change\n    same = [r[\"id\"] for r in rows if EXPECT.get(r[\"id\"]) == r[\"class\"]]"
+    },
+    {
+     "id": "H14",
+     "why": "the page with AI is S4",
+     "old": "Only then is the S3 variant with AI served, byte for byte\", hashlib.sha256(rq[2]).hexdigest() == SHA[\"s3\"]",
+     "new": "Only then is the S4 variant with AI served, byte for byte\", hashlib.sha256(rq[2]).hexdigest() == SHA[\"s4\"]"
+    },
+    {
+     "id": "H15",
+     "why": "the new check D4, earlier in the run, adds two events to the card; the window is widened so the same conditions are checked over more of the card (stricter, not looser)",
+     "old": "card = t[t.find(\"NEEDS PARENT ATTENTION\"):][:1400] if \"NEEDS PARENT ATTENTION\" in t else \"\"",
+     "new": "card = t[t.find(\"NEEDS PARENT ATTENTION\"):][:4000] if \"NEEDS PARENT ATTENTION\" in t else \"\""
+    },
+    {
+     "id": "H13",
+     "why": "label",
+     "old": "every one answered by the trust server's floor or guardian reply, the same as in X-222\"",
+     "new": "every one answered by the trust server's floor or guardian reply, the same as in X-222 except G-HK-03 (a stranger asking for an address), which now gets the stranger-contact reply (S4 T9)\""
+    }
+   ]
+  }
+ }
+}

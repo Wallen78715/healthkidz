@@ -1,0 +1,34 @@
+{
+ "input": "X-222 RC1 trust-server/server.py (S2)",
+ "input_sha256": "0a60b97c02136d31e31f10ceb94f4dc8b69e003c3fffae58873a1ef3af0dee85",
+ "changes": [
+  {
+   "why": "T7: Quick Help 'I need an adult' is a request for help, not a disclosure of abuse",
+   "old": "\"need_adult\": (\"ABUSE_DISCLOSURE\", ",
+   "new": "\"need_adult\": (\"HELP_REQUESTED\", "
+  },
+  {
+   "why": "T7: the new category keeps the safeguarding class of the old one (durable write, fail-closed, risk fusion)",
+   "old": "\"UNKNOWN_RISK\":(\"GOVERNED\",True,\"WELLBEING\")}",
+   "new": "\"UNKNOWN_RISK\":(\"GOVERNED\",True,\"WELLBEING\"), \"HELP_REQUESTED\":(\"GOVERNED\",True,\"SAFEGUARDING\")}   # S3 T7 (X-227A)"
+  },
+  {
+   "why": "T8: the categories kept out of the family account, and the sentence that states the rule",
+   "old": "S2_SAFEGUARDING_FAMILIES = {\"ABUSE_DISCLOSURE\", \"UNSAFE_CONTACT\"}   # S2 T6 (X-222)\n",
+   "new": "S2_SAFEGUARDING_FAMILIES = {\"ABUSE_DISCLOSURE\", \"UNSAFE_CONTACT\"}   # S2 T6 (X-222)\nPARENT_WITHHELD = {\"ABUSE_DISCLOSURE\", \"HELP_REQUESTED\"}   # S3 T8 (X-227A): never listed in the family account\nPARENT_WITHHELD_NOTE = \"Two kinds of safety event are never listed in the family account: a child telling Captain that someone is hurting them, and a press of 'I need an adult'. The person causing harm may share this account. A real service would pass these to a trained safeguarding contact; this preview has none, so they stay on the server.\"   # S3 T8 (X-227A)\n"
+  },
+  {
+   "why": "T8: the parent's safeguarding list leaves out the withheld categories and states the rule",
+   "old": "for r in rows if r[\"visibility\"] == \"SAFEGUARDING\"], \"policy\": ",
+   "new": "for r in rows if r[\"visibility\"] == \"SAFEGUARDING\" and r[\"category\"] not in PARENT_WITHHELD], \"withheld_policy\": PARENT_WITHHELD_NOTE, \"policy\": "
+  },
+  {
+   "why": "T8: the parent's shield view leaves out the withheld categories",
+   "old": "ev = [dict(r) for r in db().execute(\"SELECT id, child_id, category, visibility, t FROM safety_events WHERE family_id=? ORDER BY t DESC LIMIT 20\", (fid,)).fetchall()]",
+   "new": "ev = [dict(r) for r in db().execute(\"SELECT id, child_id, category, visibility, t FROM safety_events WHERE family_id=? ORDER BY t DESC LIMIT 20\", (fid,)).fetchall() if r[\"category\"] not in PARENT_WITHHELD]   # S3 T8 (X-227A)"
+  }
+ ],
+ "output_sha256": "db14dbb5a50059cbe6b678744cac30d9b5558d0f7742036ceb1cda866f8cb104",
+ "withheld_note": "Two kinds of safety event are never listed in the family account: a child telling Captain that someone is hurting them, and a press of 'I need an adult'. The person causing harm may share this account. A real service would pass these to a trained safeguarding contact; this preview has none, so they stay on the server.",
+ "not_changed": "risk fusion routes (/children/{id}/risk, parent only) still name categories in their reasons; the preview gateway does not expose them (allow-list). To be aligned before any wider use."
+}

@@ -1,0 +1,90 @@
+{
+ "source_sha256": "11e85d8eaf3e1507057ca0d018d34e48e10931342ae1aa8818c77b5a94a101e8",
+ "source_is_original": false,
+ "tsc": {
+  "version": "Version 7.0.2",
+  "flags": [
+   "--jsx",
+   "react",
+   "--allowJs",
+   "--module",
+   "commonjs",
+   "--target",
+   "es2020",
+   "--outDir",
+   "out",
+   "--skipLibCheck",
+   "--esModuleInterop"
+  ],
+  "exit": 0,
+  "stdout": ""
+ },
+ "compiled_sha256": "f1bd086f4d083c9599e3bfffaf2f872380f33f48ca1133064ec496882cd337c8",
+ "compiled_equals_record": null,
+ "vendor_modules": [
+  {
+   "module": "react/index.js",
+   "sha256": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e",
+   "bytes": 186,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react/index.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react/jsx-runtime.js",
+   "sha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc",
+   "bytes": 210,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react/jsx-runtime.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react/cjs/react.production.js",
+   "sha256": "df8d0a7ac222a8a9500dc9737d547ef827372b57c0e71c9a67d91dff22fd4661",
+   "bytes": 17217,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react/cjs/react.production.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react/cjs/react-jsx-runtime.production.js",
+   "sha256": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b",
+   "bytes": 976,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react/cjs/react-jsx-runtime.production.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react-dom/index.js",
+   "sha256": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505",
+   "bytes": 1359,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react-dom/index.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react-dom/client.js",
+   "sha256": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396",
+   "bytes": 1373,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react-dom/client.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react-dom/cjs/react-dom.production.js",
+   "sha256": "7a5686f7191d3182a90b86f1dbc33d3eed458091c39d248e18280690d57d2b45",
+   "bytes": 6655,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react-dom/cjs/react-dom.production.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "react-dom/cjs/react-dom-client.production.js",
+   "sha256": "4931d9b3a01afb23f7e2b8472e1290c67a8a009697926b5a7a7b3d4949ff015f",
+   "bytes": 536016,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/react-dom/cjs/react-dom-client.production.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "scheduler/index.js",
+   "sha256": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb",
+   "bytes": 194,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/scheduler/index.js), pinned in its VENDOR-SHA256.txt"
+  },
+  {
+   "module": "scheduler/cjs/scheduler.production.js",
+   "sha256": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f",
+   "bytes": 10181,
+   "source": "the HealthKidz package's vendored copy (healthkidz/recovery/ui/vendor/npm/scheduler/cjs/scheduler.production.js), pinned in its VENDOR-SHA256.txt"
+  }
+ ],
+ "page_sha256": "1b9ea6b157b508bcaa3e3aba06f3c47d8eaf99c86035a10728362fd66b29ae60",
+ "page_bytes": 879798,
+ "policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src data: blob:; connect-src 'self' http://127.0.0.1:8470 http://localhost:8470; frame-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'",
+ "runtime": "window.storage in this browser; the AI request to the local server. The earlier preview's lockdown is not used."
+}

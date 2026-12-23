@@ -1,0 +1,44 @@
+{
+ "inputs": {
+  "s3": "0bd5cb5c4c72a2f0c28eb8714731f1f7e15e8c8f40a96bcc8cac5888cacd8894",
+  "s3-noai": "d0451f9b9ffd1c008336190782704c053005bef93c084fbaa839ec9d46f7d004"
+ },
+ "variants": {
+  "s4": {
+   "file": "HealthKidz-v5.6.0-s4.jsx",
+   "sha256": "cb85519fd74c02a1ab0121483c9ade1618e95f93699fe2da9f69970deb471aaa",
+   "changes": [
+    {
+     "id": "I5",
+     "why": "the no-answer line points to a trusted grown-up every time, because the fixed safety floor does not recognise every safety message",
+     "old": "\"Captain's long-range radio isn't connected here. My safety checks are always on.\"",
+     "new": "\"Captain's long-range radio isn't connected here, so I can't answer that. If something is worrying you or doesn't feel safe, please tell a grown-up you trust.\""
+    },
+    {
+     "id": "I6",
+     "why": "the page's own 'I need an adult' reply matches the server's S4 T12 wording",
+     "old": "need_adult: \"Find a parent, teacher or nurse you trust and tell them what's going on.\"",
+     "new": "need_adult: \"Find a teacher, a school nurse or another grown-up you trust and tell them what's going on.\""
+    }
+   ]
+  },
+  "s4-noai": {
+   "file": "HealthKidz-v5.6.0-s4-noai.jsx",
+   "sha256": "e59426fab0a23e095c00fa1577641370a38e9e29e4c63c461f38727b9e145323",
+   "changes": [
+    {
+     "id": "I5",
+     "why": "the no-answer line points to a trusted grown-up every time, because the fixed safety floor does not recognise every safety message",
+     "old": "\"Captain's long-range radio isn't connected here. My safety checks are always on.\"",
+     "new": "\"Captain's long-range radio isn't connected here, so I can't answer that. If something is worrying you or doesn't feel safe, please tell a grown-up you trust.\""
+    },
+    {
+     "id": "I6",
+     "why": "the page's own 'I need an adult' reply matches the server's S4 T12 wording",
+     "old": "need_adult: \"Find a parent, teacher or nurse you trust and tell them what's going on.\"",
+     "new": "need_adult: \"Find a teacher, a school nurse or another grown-up you trust and tell them what's going on.\""
+    }
+   ]
+  }
+ }
+}

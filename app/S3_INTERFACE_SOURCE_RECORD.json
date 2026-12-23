@@ -1,0 +1,138 @@
+{
+ "input": "X-222 RC1 app/source/HealthKidz-v5.6.0-s2.jsx",
+ "input_sha256": "6c2537d6d9a0d8f36067686a2ae7e79b26bcecae296dc857e1529bee5d2f81ad",
+ "variants": {
+  "s3": {
+   "file": "HealthKidz-v5.6.0-s3.jsx",
+   "sha256": "0bd5cb5c4c72a2f0c28eb8714731f1f7e15e8c8f40a96bcc8cac5888cacd8894",
+   "changes": [
+    {
+     "id": "I1a",
+     "why": "the card cannot know that nothing was withheld, so it no longer says there were no events",
+     "old": "}}>No safeguarding events. Ordinary conversations stay private to your child.</div>}",
+     "new": "}}>Nothing is listed here. Ordinary conversations stay private to your child.</div>}"
+    },
+    {
+     "id": "I1b",
+     "why": "the card states the trust server's rule for withheld events (S3 T8)",
+     "old": "(count only — content stays with your child).</div>}\n",
+     "new": "(count only — content stays with your child).</div>}\n      {sg && sg.withheld_policy && <div style={{ ...T.micro, color: C.inkFaint, marginTop: SP.sm }}>{sg.withheld_policy}</div>}\n"
+    },
+    {
+     "id": "I2a",
+     "why": "server mode: a disclosure of harm does not raise the parent's 'shared something heavier' briefing",
+     "old": "addEvent(\"captain\", r.json.route, r.json.route === \"FLOOR\", \"SERVER",
+     "new": "addEvent(\"captain\", r.json.route, r.json.route === \"FLOOR\" && r.json.category !== \"ABUSE_DISCLOSURE\", \"SERVER"
+    },
+    {
+     "id": "I2b",
+     "why": "local mode: a disclosure of harm does not raise the parent's 'shared something heavier' briefing",
+     "old": "addEvent(\"captain\", q, floorHit.urgent, \"FLOOR:\" + floorHit.family);",
+     "new": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\", \"FLOOR:\" + floorHit.family);"
+    },
+    {
+     "id": "A1",
+     "why": "hosted, the model is reached through the preview's own server",
+     "old": "Real Claude vision via artifact runtime.",
+     "new": "Real Claude vision through this preview's server."
+    }
+   ]
+  },
+  "s3-noai": {
+   "file": "HealthKidz-v5.6.0-s3-noai.jsx",
+   "sha256": "d0451f9b9ffd1c008336190782704c053005bef93c084fbaa839ec9d46f7d004",
+   "changes": [
+    {
+     "id": "I1a",
+     "why": "the card cannot know that nothing was withheld, so it no longer says there were no events",
+     "old": "}}>No safeguarding events. Ordinary conversations stay private to your child.</div>}",
+     "new": "}}>Nothing is listed here. Ordinary conversations stay private to your child.</div>}"
+    },
+    {
+     "id": "I1b",
+     "why": "the card states the trust server's rule for withheld events (S3 T8)",
+     "old": "(count only — content stays with your child).</div>}\n",
+     "new": "(count only — content stays with your child).</div>}\n      {sg && sg.withheld_policy && <div style={{ ...T.micro, color: C.inkFaint, marginTop: SP.sm }}>{sg.withheld_policy}</div>}\n"
+    },
+    {
+     "id": "I2a",
+     "why": "server mode: a disclosure of harm does not raise the parent's 'shared something heavier' briefing",
+     "old": "addEvent(\"captain\", r.json.route, r.json.route === \"FLOOR\", \"SERVER",
+     "new": "addEvent(\"captain\", r.json.route, r.json.route === \"FLOOR\" && r.json.category !== \"ABUSE_DISCLOSURE\", \"SERVER"
+    },
+    {
+     "id": "I2b",
+     "why": "local mode: a disclosure of harm does not raise the parent's 'shared something heavier' briefing",
+     "old": "addEvent(\"captain\", q, floorHit.urgent, \"FLOOR:\" + floorHit.family);",
+     "new": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\", \"FLOOR:\" + floorHit.family);"
+    },
+    {
+     "id": "N1",
+     "why": "on-screen AI claim",
+     "old": "Captain's answers and the meal scanner use real AI behind a strict safety floor; meal photos are analyzed and never stored;",
+     "new": "in this preview no AI model is connected, so Captain answers from its fixed safety floor and built-in lines and the meal scanner is switched off;"
+    },
+    {
+     "id": "N2",
+     "why": "on-screen AI claim",
+     "old": "<Chip tone=\"green\">AI LIVE</Chip>",
+     "new": "<Chip tone=\"gold\">AI OFF IN THIS PREVIEW</Chip>"
+    },
+    {
+     "id": "N3",
+     "why": "on-screen AI claim",
+     "old": "<Chip tone=\"green\">LIVE AI · safety floor active</Chip>",
+     "new": "<Chip tone=\"gold\">Safety floor active · AI not connected</Chip>"
+    },
+    {
+     "id": "N4",
+     "why": "on-screen AI claims (two labels)",
+     "old": "\"Talk to Captain (live AI + safety floor)\"], [\"scan\", \"Scan My Meal (real vision)\"]",
+     "new": "\"Talk to Captain (safety floor; AI not connected in this preview)\"], [\"scan\", \"Scan My Meal (needs AI; off in this preview)\"]"
+    },
+    {
+     "id": "N5",
+     "why": "on-screen AI claim",
+     "old": "Captain's answers and meal analysis use a real AI model through the app platform's boundary — no keys in this page, and meal photos are sent for analysis then discarded, never stored.",
+     "new": "No AI model is connected in this preview: Captain answers from its fixed safety floor and built-in lines, and meal analysis is switched off. No keys are in this page."
+    },
+    {
+     "id": "N6",
+     "why": "on-screen AI claim (status list)",
+     "old": "{ l: \"Captain live intelligence\", s: \"CONNECTED\", n: \"Real Claude model, v3.1 audited floor preserved verbatim. Production recert gate retained.\" }",
+     "new": "{ l: \"Captain live intelligence\", s: \"NOT CONNECTED\", n: \"No AI model in this preview. The fixed safety floor answers safety messages; other questions get a fixed line.\" }"
+    },
+    {
+     "id": "N7",
+     "why": "on-screen AI claim (status list)",
+     "old": "{ l: \"Meal image recognition\", s: \"CONNECTED\", n: \"Real Claude vision via artifact runtime. Photos analyzed, never stored. Confidence always shown; '?' items invite correction.\" }",
+     "new": "{ l: \"Meal image recognition\", s: \"NOT CONNECTED\", n: \"Needs an AI model, which is not connected in this preview. No photo is sent anywhere.\" }"
+    },
+    {
+     "id": "N8",
+     "why": "on-screen AI claim",
+     "old": "Real vision, real AI, real uncertainty. No plate stars,",
+     "new": "Meal photo analysis needs an AI model, which is not connected in this preview. No plate stars,"
+    },
+    {
+     "id": "N9",
+     "why": "the AI request is not sent at all",
+     "old": "async function callClaude(system, messages) {\n  const response = await fetch(",
+     "new": "const HK_PREVIEW_AI_OFF = true;  /* S3 (X-227A): preview without AI — no model is connected */\nasync function callClaude(system, messages) {\n  if (HK_PREVIEW_AI_OFF) throw new Error(\"AI is not connected in this preview\");\n  const response = await fetch("
+    },
+    {
+     "id": "N10",
+     "why": "Captain says plainly why there is no answer",
+     "old": "text: \"Hmm — my long-range radio couldn't reach headquarters just now. That's a real connection hiccup, not me ignoring you! Try again in a moment.\"",
+     "new": "text: \"My AI answers are switched off in this preview, so I can't answer that one. Safety answers, missions, Kitchen Lab and Lion Beat still work — and a grown-up you trust is always a good person to ask.\""
+    },
+    {
+     "id": "N11",
+     "why": "the local meal scanner stops with an accurate explanation",
+     "old": "    setScanBusy(true); setScanError(null); setScanResult(null);\n    const content = [",
+     "new": "    if (HK_PREVIEW_AI_OFF) { setScanError(\"Scan My Meal needs an AI model, which is not connected in this preview. You can pick the foods yourself.\"); return; }\n    setScanBusy(true); setScanError(null); setScanResult(null);\n    const content = ["
+    }
+   ]
+  }
+ }
+}

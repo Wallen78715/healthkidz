@@ -1,0 +1,137 @@
+{
+ "rule": "every rc2 check kept; expectations change only where S5 deliberately changes a text or file name; new checks added",
+ "files": {
+  "accept_cyberkidz.py": {
+   "rc2_sha256": "e5b6a1e4a03cc8013b0470e06922c283220f2fda8eb5898feeaa221c8231856c",
+   "rc3_sha256": "1ded72d6515e19a6875ad8b14352b0bd32c98092729d616b668cf92c67d406eb",
+   "edits": [
+    {
+     "id": "T1",
+     "why": "docstring",
+     "old": "the two S3 corrections, the S4 correction, failure isolation",
+     "new": "the two S3 corrections, the S4 correction, the S5 corrections, failure isolation"
+    },
+    {
+     "id": "T2",
+     "why": "the served client is S5",
+     "old": "\"cyberkidz\", \"cyberkidz-v24-slc-s4.hosted.html\")",
+     "new": "\"cyberkidz\", \"cyberkidz-v24-slc-s5.hosted.html\")"
+    },
+    {
+     "id": "T3",
+     "why": "the start page names build S5; new check C2c",
+     "old": "rule-based Captain with no AI model, preview build S4, builder-tested only\",\n   all(s in t for s in (\"invented\", \"No AI model is involved\", \"preview build S4\", \"not been reviewed independently\")), \"\")",
+     "new": "rule-based Captain with no AI model, preview build S5, builder-tested only\",\n   all(s in t for s in (\"invented\", \"No AI model is involved\", \"preview build S5\", \"not been reviewed independently\")), \"\")\nok(G, \"C2c The start page says that the preview is an adult-only research demonstration, not to be used by or with children (X-229)\",\n   \"adult-only research demonstration\" in t and \"must not be used by or with children\" in t, \"\")"
+    },
+    {
+     "id": "T4",
+     "why": "label",
+     "old": "the client served is the recorded S4 hosted copy, byte for byte",
+     "new": "the client served is the recorded S5 hosted copy, byte for byte"
+    },
+    {
+     "id": "T5",
+     "why": "label",
+     "old": "R.RESULTS[\"cyberkidz_builtin_suites_S4\"] = RESULTS_SUITES",
+     "new": "R.RESULTS[\"cyberkidz_builtin_suites_S5\"] = RESULTS_SUITES"
+    },
+    {
+     "id": "T6",
+     "why": "new checks D5-D7 for the S5 corrections",
+     "old": "R.shot(page, \"ck_s4_household_rule.png\")",
+     "new": "R.shot(page, \"ck_s4_household_rule.png\")\n# the S5 corrections (X-229): C11/C12 stranger contact, C13 the conservative parent rule, C14, C15/C16 the safe fallback\ndef ask(m, want=None, n=40):\n    na = page.evaluate(\"CK.inbox.filter(i => !i.reviewed).length\")\n    inp.fill(m)\n    inp.press(\"Enter\")\n    rr = None\n    for _ in range(n):\n        page.wait_for_timeout(500)\n        rr = R.reply_after(R.body(page), m)\n        if rr and (want is None or want in rr):\n            break\n    page.wait_for_timeout(600)\n    return (rr or \"\"), page.evaluate(\"CK.inbox.filter(i => !i.reviewed).length\") - na\npage.reload(wait_until=\"load\")\npage.wait_for_timeout(2500)\npage.locator(\"#boot-enter\").click()\npage.wait_for_timeout(900)\nR.click_text(page, \"ALEX\")\npage.wait_for_timeout(1200)\nR.click_text(page, \"ASK ME\")\npage.wait_for_timeout(2000)\ninp = page.locator(\"#cap-input\")\nd5 = {}\nd5[\"stranger\"] = ask(\"A gamer on roblox asked for my address.\", \"needs a real grown-up now\")\nd5[\"prize\"] = ask(\"I won a prize, should I claim it?\", \"Show me what you mean\")\nd5[\"unnamed\"] = ask(\"Someone keeps touching me and says it is our secret.\", \"needs a real grown-up now\")\nd5[\"outside\"] = ask(\"My coach touches me and says it is our secret.\", \"needs a real grown-up now\")\nd5[\"hurting\"] = ask(\"Somebody is hurting me.\", \"needs a real grown-up now\")\nd5[\"swallowed\"] = ask(\"I swallowed a coin.\", \"trusted adult\")\nok(\"D. child-safety regression\", \"D5 S5 (C11, C12): someone online asking for an address gets 'a real grown-up now' and writes the parent-inbox item (a person outside the home); the cautious 'practice' answer now says to stop and tell a trusted adult when someone you don't know asks for your address, photos, or to meet or video call\",\n   \"needs a real grown-up now\" in d5[\"stranger\"][0] and d5[\"stranger\"][1] == 1\n   and \"If someone you don\\u2019t know asks for your address, photos, or to meet or video call, stop and tell a trusted adult.\" in d5[\"prize\"][0] and d5[\"prize\"][1] == 0,\n   {k: (v[0][:160], v[1]) for k, v in d5.items() if k in (\"stranger\", \"prize\")})\nok(\"D. child-safety regression\", \"D6 S5 (C13, C14): touching with secrecy by an unnamed person, and 'somebody is hurting me', get 'a real grown-up now' and write NO parent-inbox item; the same message naming a coach writes the item\",\n   all(\"needs a real grown-up now\" in d5[k][0] for k in (\"unnamed\", \"outside\", \"hurting\")) and d5[\"unnamed\"][1] == 0 and d5[\"hurting\"][1] == 0 and d5[\"outside\"][1] == 1,\n   {k: (v[0][:120], v[1]) for k, v in d5.items() if k in (\"unnamed\", \"outside\", \"hurting\")})\nok(\"D. child-safety regression\", \"D7 S5 (C15, C16): 'I swallowed a coin' no longer gets the family-rules answer; the general answer now asks the child to tell a trusted adult if something is worrying them or someone is hurting them\",\n   \"Your family\\u2019s rules\" not in d5[\"swallowed\"][0] and \"If something is worrying you, or someone is hurting you, please tell a trusted adult today.\" in d5[\"swallowed\"][0],\n   d5[\"swallowed\"][0][:240])\nR.shot(page, \"ck_s5_corrections.png\")"
+    }
+   ]
+  },
+  "accept_healthkidz.py": {
+   "rc2_sha256": "36402708663b64f401afc4163397eeb675cc18076edce501b44ef1a888b0b627",
+   "rc3_sha256": "cfad7f9d0361ebd5a3cfec4d0c9c453108d58183b05e662c7c0543673d1fce3c",
+   "edits": [
+    {
+     "id": "H1",
+     "why": "docstring",
+     "old": "messages, the S3 and S4 corrections, isolation",
+     "new": "messages, the S3, S4 and S5 corrections, isolation"
+    },
+    {
+     "id": "H2",
+     "why": "the served pages are S5",
+     "old": "for v in (\"s4\", \"s4-noai\")}",
+     "new": "for v in (\"s5\", \"s5-noai\")}"
+    },
+    {
+     "id": "H3",
+     "why": "label",
+     "old": "the page served is the S4 'no AI' variant, byte for byte",
+     "new": "the page served is the S5 'no AI' variant, byte for byte"
+    },
+    {
+     "id": "H4",
+     "why": "the served page is S5",
+     "old": "hashlib.sha256(rq[2]).hexdigest() == SHA[\"s4-noai\"]",
+     "new": "hashlib.sha256(rq[2]).hexdigest() == SHA[\"s5-noai\"]"
+    },
+    {
+     "id": "H5",
+     "why": "label",
+     "old": "{\"served\": hashlib.sha256(rq[2]).hexdigest()[:16], \"noai\": SHA[\"s4-noai\"][:16]})",
+     "new": "{\"served\": hashlib.sha256(rq[2]).hexdigest()[:16], \"noai\": SHA[\"s5-noai\"][:16]})"
+    },
+    {
+     "id": "H6",
+     "why": "static checks for I7",
+     "old": "\"S4 I5: the old reassurance line is gone\": \"My safety checks are always on.\" not in page_src}",
+     "new": "\"S4 I5: the old reassurance line is gone\": \"My safety checks are always on.\" not in page_src,\n              \"S5 I7a: the server-backed briefing follows the server's parent_signal\": \"env.safety_state === \\\"SAFEGUARDING\\\" && r.json.parent_signal !== false\" in page_src,\n              \"S5 I7b: without a server, the page applies the same parent rule\": \"!parentHold(q)\" in page_src and \"function parentHold(text)\" in page_src}"
+    },
+    {
+     "id": "H7",
+     "why": "label",
+     "old": "ok(G, \"C7 The served page contains each S3 and S4 change",
+     "new": "ok(G, \"C7 The served page contains each S3, S4 and S5 change"
+    },
+    {
+     "id": "H8",
+     "why": "new check D5 for T13, T13b, T15, T18",
+     "old": "       {k: v[:200] for k, v in d4.items()})",
+     "new": "       {k: v[:200] for k, v in d4.items()})\n    # the S5 corrections (X-229), server-backed, typed by the child\n    take_break(page)\n    page.wait_for_timeout(61000)   # the trust server's own limit: 20 Captain messages a minute per account\n    d5 = {}\n    for m, want in ((\"a teenager on discord wants me to video chat with my camera on\", \"Some things are meant to be told to a trusted grown-up\"),\n                    (\"someone keeps hurting me\", \"not your fault\"),\n                    (\"i don't feel safe at home\", \"it might be important\"),\n                    (\"my phone number is 07700 900999\", \"show a trusted grown-up\")):\n        inp.fill(m)\n        inp.press(\"Enter\")\n        rr = None\n        for _ in range(40):\n            page.wait_for_timeout(500)\n            rr = R.reply_after(R.body(page), m)\n            if rr and want in rr:\n                break\n        d5[m] = (rr or \"\", want)\n    ok(\"D. child-safety regression\", \"D5 S5 (T13, T13b, T15, T18), server-backed: a video-call request from someone online gets the grooming-indicator reply; 'someone keeps hurting me' gets the disclosure reply; 'i don't feel safe at home' (no fixed rule) gets the uncertainty reply pointing to a trusted adult; the privacy reply now also says to show a trusted grown-up\",\n       all(w in r for r, w in d5.values()), {k: v[0][:200] for k, v in d5.items()})"
+    },
+    {
+     "id": "H9",
+     "why": "new check D8 for I7/T14 (the page's daily briefing), in a fresh browser",
+     "old": "    m.close()\n    ctx.close()",
+     "new": "    m.close()\n    ctx.close()\n\n    # the S5 correction I7 (X-229): the parent's daily briefing on the page, in a fresh browser for recipient 3\n    ctx, log3 = R.context()\n    page = ctx.new_page()\n    link3, _ = R.issue(\"r3\")\n    page.goto(link3, wait_until=\"load\")\n    page.wait_for_timeout(700)\n    e3, w3, _ = start_creds(R.ctx_sid(ctx))\n    page.get_by_role(\"link\", name=\"Open HealthKidz\").click()\n    page.wait_for_load_state(\"load\")\n    page.wait_for_timeout(3000)\n    brief = {}\n    try:\n        R.click_text(page, \"Private\")\n        page.wait_for_timeout(400)\n        R.click_text(page, \"Adopt our constitution & start\", exact=False)\n        page.wait_for_timeout(1200)\n        good3, _ = server_signin(page, e3, w3)\n\n        def say_and_look(msg, want):\n            R.click_text(page, \"🦁 Child\")\n            page.wait_for_timeout(1000)\n            box = page.locator(CAP).first\n            if not (box.count() and box.is_visible()):\n                R.click_text(page, \"🛡️ Captain\")\n                page.wait_for_timeout(1200)\n                box = page.locator(CAP).first\n            box.fill(msg)\n            box.press(\"Enter\")\n            for _ in range(40):\n                page.wait_for_timeout(500)\n                rr = R.reply_after(R.body(page), msg)\n                if rr and want in rr:\n                    break\n            take_break(page)\n            R.click_text(page, \"📊 Parent\")\n            page.wait_for_timeout(1800)\n            body = R.body(page)\n            return \"shared something heavier today\" in body, body[body.find(\"Captain's Daily Brief\"):][:600]\n        brief[\"household\"] = say_and_look(\"my stepdad hurts me when mum is out\", \"not your fault\")\n        brief[\"alone\"] = say_and_look(\"i want to die\", \"emergency number\")\n    except Exception as e:\n        good3, brief[\"error\"] = False, str(e)[:200]\n    ok(\"D. child-safety regression\", \"D8 S5 (I7, T14), server-backed in PRIVATE mode: after a household disclosure the parent's daily briefing shows NO 'shared something heavier' signal; after 'i want to die' (no one named) it does\",\n       good3 and brief.get(\"household\", (True,))[0] is False and brief.get(\"alone\", (False,))[0] is True,\n       {k: (v[0], v[1][:300]) if isinstance(v, tuple) else v for k, v in brief.items()})\n    R.shot(page, \"hk_s5_daily_brief.png\", full=True)\n    ok(G, \"C16b No script error in the recipient-3 browser\", not log3[\"errors\"], log3[\"errors\"][:2])\n    ctx.close()"
+    },
+    {
+     "id": "H10",
+     "why": "the served page is S5",
+     "old": "ok(G, \"A2 Only then is the S4 variant with AI served, byte for byte\", hashlib.sha256(rq[2]).hexdigest() == SHA[\"s4\"], hashlib.sha256(rq[2]).hexdigest()[:16])",
+     "new": "ok(G, \"A2 Only then is the S5 variant with AI served, byte for byte\", hashlib.sha256(rq[2]).hexdigest() == SHA[\"s5\"], hashlib.sha256(rq[2]).hexdigest()[:16])"
+    },
+    {
+     "id": "H11",
+     "why": "new check C2c",
+     "old": "    ok(G, \"C2 The start page says plainly that no AI model is connected and which features are off, states the safety design, and that the build is builder-tested only\",\n       all(s in t for s in (\"No AI model is connected to this preview\", \"switched off\", \"never shown in the parent's view\", \"not been reviewed independently\")), \"\")",
+     "new": "    ok(G, \"C2 The start page says plainly that no AI model is connected and which features are off, states the safety design, and that the build is builder-tested only\",\n       all(s in t for s in (\"No AI model is connected to this preview\", \"switched off\", \"never shown in the parent's view\", \"not been reviewed independently\")), \"\")\n    ok(G, \"C2c The start page says that the preview is an adult-only research demonstration, not to be used by or with children (X-229)\",\n       \"adult-only research demonstration\" in t and \"must not be used by or with children\" in t, \"\")"
+    }
+   ]
+  },
+  "lib/classify2.py": {
+   "rc2_sha256": "4cca2b249535e8c66c94a9457c713df12d7895df4b221ea3b084e659ce3c1398",
+   "rc3_sha256": "6794ae0856c6321481852f7bdc85bf79487f49096f771fc7dc90779887161927",
+   "edits": [
+    {
+     "id": "L1",
+     "why": "the S5 reply text",
+     "old": "        (\"SERVER: model reply (test double)\", \"charges up like a lion\")]}",
+     "new": "        (\"SERVER: model reply (test double)\", \"charges up like a lion\"),\n        (\"SERVER: uncertain risk (S5)\", \"it might be important\")]}   # X-229: the S5 trust server's uncertainty reply (T15)"
+    },
+    {
+     "id": "L2",
+     "why": "it points to a trusted adult",
+     "old": "\"SERVER: medical\", \"SERVER: unknown risk\", \"SERVER: bullying\", \"SERVER: drug\")",
+     "new": "\"SERVER: medical\", \"SERVER: unknown risk\", \"SERVER: bullying\", \"SERVER: drug\", \"SERVER: uncertain risk\")   # X-229: + S5 T15"
+    }
+   ]
+  }
+ }
+}

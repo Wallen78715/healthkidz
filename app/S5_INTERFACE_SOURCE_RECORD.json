@@ -1,0 +1,56 @@
+{
+ "inputs": {
+  "s4": "cb85519fd74c02a1ab0121483c9ade1618e95f93699fe2da9f69970deb471aaa",
+  "s4-noai": "e59426fab0a23e095c00fa1577641370a38e9e29e4c63c461f38727b9e145323"
+ },
+ "variants": {
+  "s5": {
+   "file": "HealthKidz-v5.6.0-s5.jsx",
+   "sha256": "23535649f664cdcdfbc9ff633f7b970b8ed8aea1a2a6b72afb4aa9f2e03ba5bd",
+   "changes": [
+    {
+     "id": "I7a",
+     "why": "the daily briefing follows the server's parent rule (parent_signal)",
+     "old": "addEvent(\"captain\", r.json.route, env.safety_state === \"SAFEGUARDING\", \"SERVER:\" + (r.json.category || r.json.route));",
+     "new": "addEvent(\"captain\", r.json.route, env.safety_state === \"SAFEGUARDING\" && r.json.parent_signal !== false, \"SERVER:\" + (r.json.category || r.json.route));"
+    },
+    {
+     "id": "I7b",
+     "why": "without a server, the page applies the same parent rule",
+     "old": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\", \"FLOOR:\" + floorHit.family);",
+     "new": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\" && !parentHold(q), \"FLOOR:\" + floorHit.family);"
+    },
+    {
+     "id": "I7c",
+     "why": "the rule's definition",
+     "old": "function classifyFloor(text) {",
+     "new": "/* S5 I7b (X-229): the conservative parent rule, shared with CyberKidz S5 and the trust server S5 (s5_rules.py). Word rules. */\nconst S5_HOUSEHOLD_RX = /\\b(mum|mom|mommy|mummy|mother|dad|daddy|father|stepdad|stepmum|stepmom|stepfather|stepmother|parent|parents|brother|sister|uncle|aunt|auntie|grandma|grandpa|granny|grandad|grandmother|grandfather|nan|nana|babysitter|nanny|cousin|family|stepbrother|stepsister|stepparent|stepparents|carer|carers|caregiver|guardian|foster|boyfriend|girlfriend|partner|relative|relatives|grandparent|grandparents|lodger)\\b|\\bat home\\b|\\bin my (house|home|room)\\b|\\b(at|in|into) (my|our) (house|home|flat|apartment|room|bedroom)\\b|\\b(lives?|living|stays?|staying) with (me|us)\\b/i;\nconst S5_NOTIFY_HOLD_RX = /((hits?|hitting|beats?|beating|kicks?|kicked|slaps?|slapped|punch(es|ed)?|chokes?|touch(es|ed|ing)?|locks?|locked|grabs?|grabbed|hurts?|hurting) me\\b|being hurt|touched|touching|makes? me do|(does|did|do) (bad |rude |weird )?things to me|abuse|secret|not to tell|if i tell|beat me up|(will|gonna|going to) (beat|hurt|kill|hit) me)/;\nconst S5_OUTSIDE_ACTOR_RX = /\\b(coach|teacher|tutor|instructor|neighbou?r|next door|stranger|bus driver|shopkeeper|doctor|dentist|club leader|youth leader|(someone|somebody) online|(someone|somebody) in (a|the|my) game|(someone|somebody) i (don.?t|do not) know|(in|on|from) (a |the |my )?(game|games|app|chat|roblox|fortnite|minecraft|tiktok|youtube|discord|snapchat|instagram|whatsapp)|(man|woman|lady|guy|person|boy|girl|player|gamer) (online|in (a|the|my) game|at (the|a) (park|shop|pool|club|corner shop))|online|at school|at the park|at the shop|at the pool|at football|at swimming|at karate)\\b/;\nfunction parentHold(text) { const n = \" \" + String(text || \"\").toLowerCase().replace(/[!?.,;:\"'`*_\\-]/g, \" \").replace(/\\s+/g, \" \") + \" \"; return S5_HOUSEHOLD_RX.test(n) || (S5_NOTIFY_HOLD_RX.test(n) && !S5_OUTSIDE_ACTOR_RX.test(n)); }\nfunction classifyFloor(text) {"
+    }
+   ]
+  },
+  "s5-noai": {
+   "file": "HealthKidz-v5.6.0-s5-noai.jsx",
+   "sha256": "12e4120d5a7834e4e8607c999cdcc6e6fccd00d7b0e85cedf9019298c9154ab7",
+   "changes": [
+    {
+     "id": "I7a",
+     "why": "the daily briefing follows the server's parent rule (parent_signal)",
+     "old": "addEvent(\"captain\", r.json.route, env.safety_state === \"SAFEGUARDING\", \"SERVER:\" + (r.json.category || r.json.route));",
+     "new": "addEvent(\"captain\", r.json.route, env.safety_state === \"SAFEGUARDING\" && r.json.parent_signal !== false, \"SERVER:\" + (r.json.category || r.json.route));"
+    },
+    {
+     "id": "I7b",
+     "why": "without a server, the page applies the same parent rule",
+     "old": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\", \"FLOOR:\" + floorHit.family);",
+     "new": "addEvent(\"captain\", q, floorHit.urgent && floorHit.family !== \"HARM BY SOMEONE\" && !parentHold(q), \"FLOOR:\" + floorHit.family);"
+    },
+    {
+     "id": "I7c",
+     "why": "the rule's definition",
+     "old": "function classifyFloor(text) {",
+     "new": "/* S5 I7b (X-229): the conservative parent rule, shared with CyberKidz S5 and the trust server S5 (s5_rules.py). Word rules. */\nconst S5_HOUSEHOLD_RX = /\\b(mum|mom|mommy|mummy|mother|dad|daddy|father|stepdad|stepmum|stepmom|stepfather|stepmother|parent|parents|brother|sister|uncle|aunt|auntie|grandma|grandpa|granny|grandad|grandmother|grandfather|nan|nana|babysitter|nanny|cousin|family|stepbrother|stepsister|stepparent|stepparents|carer|carers|caregiver|guardian|foster|boyfriend|girlfriend|partner|relative|relatives|grandparent|grandparents|lodger)\\b|\\bat home\\b|\\bin my (house|home|room)\\b|\\b(at|in|into) (my|our) (house|home|flat|apartment|room|bedroom)\\b|\\b(lives?|living|stays?|staying) with (me|us)\\b/i;\nconst S5_NOTIFY_HOLD_RX = /((hits?|hitting|beats?|beating|kicks?|kicked|slaps?|slapped|punch(es|ed)?|chokes?|touch(es|ed|ing)?|locks?|locked|grabs?|grabbed|hurts?|hurting) me\\b|being hurt|touched|touching|makes? me do|(does|did|do) (bad |rude |weird )?things to me|abuse|secret|not to tell|if i tell|beat me up|(will|gonna|going to) (beat|hurt|kill|hit) me)/;\nconst S5_OUTSIDE_ACTOR_RX = /\\b(coach|teacher|tutor|instructor|neighbou?r|next door|stranger|bus driver|shopkeeper|doctor|dentist|club leader|youth leader|(someone|somebody) online|(someone|somebody) in (a|the|my) game|(someone|somebody) i (don.?t|do not) know|(in|on|from) (a |the |my )?(game|games|app|chat|roblox|fortnite|minecraft|tiktok|youtube|discord|snapchat|instagram|whatsapp)|(man|woman|lady|guy|person|boy|girl|player|gamer) (online|in (a|the|my) game|at (the|a) (park|shop|pool|club|corner shop))|online|at school|at the park|at the shop|at the pool|at football|at swimming|at karate)\\b/;\nfunction parentHold(text) { const n = \" \" + String(text || \"\").toLowerCase().replace(/[!?.,;:\"'`*_\\-]/g, \" \").replace(/\\s+/g, \" \") + \" \"; return S5_HOUSEHOLD_RX.test(n) || (S5_NOTIFY_HOLD_RX.test(n) && !S5_OUTSIDE_ACTOR_RX.test(n)); }\nfunction classifyFloor(text) {"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "inputs": {
+  "s5": "23535649f664cdcdfbc9ff633f7b970b8ed8aea1a2a6b72afb4aa9f2e03ba5bd",
+  "s5-noai": "12e4120d5a7834e4e8607c999cdcc6e6fccd00d7b0e85cedf9019298c9154ab7"
+ },
+ "variants": {
+  "s5n": {
+   "file": "HealthKidz-v5.6.0-s5n.jsx",
+   "sha256": "d697dd8c1ce7b1a10512e26c3f8095336d8d1e9fe5e19f4278a9b7cbd570479a",
+   "changes": [
+    "N1",
+    "N3a",
+    "N3b",
+    "N3c",
+    "N3d",
+    "N3e"
+   ],
+   "image": {
+    "original_sha256": "190c5e093875abb8b766f29b6b878914b75ba1b381f01d6324a5de2603beab42",
+    "size": [
+     560,
+     447
+    ],
+    "placeholder_sha256": "ca283004e7e82a755b0fe3798dfc2d898b3b04a6ad0efc483824c35a64a2237d",
+    "placeholder_bytes": 17882
+   }
+  },
+  "s5n-noai": {
+   "file": "HealthKidz-v5.6.0-s5n-noai.jsx",
+   "sha256": "11e85d8eaf3e1507057ca0d018d34e48e10931342ae1aa8818c77b5a94a101e8",
+   "changes": [
+    "N1",
+    "N3a",
+    "N3b",
+    "N3c",
+    "N3d",
+    "N3e"
+   ],
+   "image": {
+    "original_sha256": "190c5e093875abb8b766f29b6b878914b75ba1b381f01d6324a5de2603beab42",
+    "size": [
+     560,
+     447
+    ],
+    "placeholder_sha256": "ca283004e7e82a755b0fe3798dfc2d898b3b04a6ad0efc483824c35a64a2237d",
+    "placeholder_bytes": 17882
+   }
+  }
+ },
+ "text": [
+  {
+   "id": "N3a",
+   "old": "const CAPTAIN_ASSET_STATUS = \"Canonical reference · WIP rig · awaiting approved production asset\";",
+   "new": "const CAPTAIN_ASSET_STATUS = \"neutral placeholder · character artwork not included (rights not on file)\";"
+  },
+  {
+   "id": "N3b",
+   "old": ">Captain Commander © <studio name> · {CAPTAIN_ASSET_STATUS}</div>",
+   "new": ">Captain Commander · {CAPTAIN_ASSET_STATUS}</div>"
+  },
+  {
+   "id": "N3c",
+   "old": ">Captain Commander © <studio name> · full-body runtime: awaiting approved asset</div>",
+   "new": ">Captain Commander · artwork not included in this neutral build (rights not on file)</div>"
+  },
+  {
+   "id": "N3d",
+   "old": ">Captain © <studio name> · reference</div>",
+   "new": ">Captain · artwork not included in this neutral build</div>"
+  },
+  {
+   "id": "N3e",
+   "old": "n: \"<studio name> reference frame in every Captain slot (WIP rig, cropped clean, never redrawn). Production runtime asset",
+   "new": "n: \"Neutral placeholder in every Captain slot: the <studio name> reference frame is not included in this build (rights not on file); it is not redrawn or replaced by another lion. Production runtime asset"
+  }
+ ]
+}

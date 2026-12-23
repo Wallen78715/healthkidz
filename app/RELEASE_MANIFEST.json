@@ -1,0 +1,629 @@
+{
+ "package": "HEALTHKIDZ_STANDALONE_PREVIEW_1.0.0-rc3-neutral",
+ "version": "1.0.0-rc3-neutral",
+ "kind": "healthkidz",
+ "date": "2026-11-24",
+ "files": [
+  {
+   "path": "START_HERE.md",
+   "bytes": 1167,
+   "sha256": "67e159789e7c3ce1a1392dbcca5935200bbb60429126f9d2e9702affb9d1d8b6"
+  },
+  {
+   "path": "STATUS.json",
+   "bytes": 750,
+   "sha256": "8b0773fa683b16c3bd240c908c36e53a73eacf818058f43af81f9e9eeaed0964"
+  },
+  {
+   "path": "app/healthkidz/BUILD_RECORD_s5n-noai.json",
+   "bytes": 4158,
+   "sha256": "26160c70ab814639655f7e035252eaacb99b040d08d239d9266159a1dc51d307"
+  },
+  {
+   "path": "app/healthkidz/BUILD_RECORD_s5n.json",
+   "bytes": 4158,
+   "sha256": "8d52a3c14c20c36a49b85a983b723db371a82d84f350a83cf3b3f95d5f857b9a"
+  },
+  {
+   "path": "app/healthkidz/S3_INTERFACE_SOURCE_RECORD.json",
+   "bytes": 7664,
+   "sha256": "568869a5603404393b0e12c381bb45f63e15cc0d121c82d2f14835a02ba2f229"
+  },
+  {
+   "path": "app/healthkidz/S4_INTERFACE_SOURCE_RECORD.json",
+   "bytes": 2109,
+   "sha256": "4239111ac72de29844e1770481cfaab30c637e51ae2843819e80777091241914"
+  },
+  {
+   "path": "app/healthkidz/S5N_INTERFACE_SOURCE_RECORD.json",
+   "bytes": 2414,
+   "sha256": "d468342363e2b895063af782609fcbe5b723f31df50de19ff28819a9cfd6c70c"
+  },
+  {
+   "path": "app/healthkidz/S5_INTERFACE_SOURCE_RECORD.json",
+   "bytes": 6333,
+   "sha256": "c42c23305943d6b374147fbfe10e6efcf6f7269e5b7b45c611bae0427014aa42"
+  },
+  {
+   "path": "app/healthkidz/healthkidz-v5.6.0-s5n-noai.html",
+   "bytes": 879798,
+   "sha256": "1b9ea6b157b508bcaa3e3aba06f3c47d8eaf99c86035a10728362fd66b29ae60"
+  },
+  {
+   "path": "app/healthkidz/healthkidz-v5.6.0-s5n.html",
+   "bytes": 879275,
+   "sha256": "625330f30e5bf17be632e4d3654febc5be34edd6e1b06738e28ee976eb456b5b"
+  },
+  {
+   "path": "app/healthkidz/source/HealthKidz-v5.6.0-s5n-noai.jsx",
+   "bytes": 265640,
+   "sha256": "11e85d8eaf3e1507057ca0d018d34e48e10931342ae1aa8818c77b5a94a101e8"
+  },
+  {
+   "path": "app/healthkidz/source/HealthKidz-v5.6.0-s5n.jsx",
+   "bytes": 265159,
+   "sha256": "d697dd8c1ce7b1a10512e26c3f8095336d8d1e9fe5e19f4278a9b7cbd570479a"
+  },
+  {
+   "path": "app/healthkidz/trust-server/CHANGES_FROM_S2.diff",
+   "bytes": 6853,
+   "sha256": "981646768efda166a99710813f5c4a11bdceeb8076b35025618e0086cdcb4984"
+  },
+  {
+   "path": "app/healthkidz/trust-server/CHANGES_FROM_S3.diff",
+   "bytes": 21057,
+   "sha256": "76bafed0648ea94af8a36479a7eb459a34f6886a547f78b0c61eca56c893752f"
+  },
+  {
+   "path": "app/healthkidz/trust-server/CHANGES_FROM_S4.diff",
+   "bytes": 90900,
+   "sha256": "047478551542fedebaea6c1b004028f4d0fbc0b60c509c5630a8a3278036b57c"
+  },
+  {
+   "path": "app/healthkidz/trust-server/S3_TRUST_SERVER_RECORD.json",
+   "bytes": 2998,
+   "sha256": "ec77c98ae3501155195ea086ba323e3a57d2bbadec0b0f61c5a0bb40a6a94e98"
+  },
+  {
+   "path": "app/healthkidz/trust-server/S4_TRUST_SERVER_RECORD.json",
+   "bytes": 4570,
+   "sha256": "bad5b4ccd4f7a22a24c9eedcc22a9059cde831731f7db3053b4df46db7ad5621"
+  },
+  {
+   "path": "app/healthkidz/trust-server/S5_TRUST_SERVER_RECORD.json",
+   "bytes": 87206,
+   "sha256": "328b27a38c016900f1a14c8440e45e66cdecd58b22dce451a53ef4dca646e1c7"
+  },
+  {
+   "path": "app/healthkidz/trust-server/server.py",
+   "bytes": 292795,
+   "sha256": "0a7c3673fe83802a676f5b00c250f88d0468f6b9f43f9287dd016d64dd7b7f66"
+  },
+  {
+   "path": "config/preview.example.json",
+   "bytes": 1647,
+   "sha256": "0bcd54ed5bcba7f9ade94450802bf4482d9815ac7bde897fe766db9d50a25a26"
+  },
+  {
+   "path": "config/recipients.example.json",
+   "bytes": 186,
+   "sha256": "b688590466c267dc7ca12b31a40d5360201d0774489f01de0e23a988529bbe77"
+  },
+  {
+   "path": "docs/NEUTRAL_CANDIDATE_REPORT.md",
+   "bytes": 6930,
+   "sha256": "1432b14b09f75fda5e37c0909c0163d1c6d0db8edd65e609e98647f9fe573334"
+  },
+  {
+   "path": "docs/NEUTRAL_CANDIDATE_REPORT.pdf",
+   "bytes": 59822,
+   "sha256": "4ff7df6975981ef5fc403069a7942630f9fea482f50265f68441916180b635db"
+  },
+  {
+   "path": "docs/rc3/HEALTHKIDZ_PREVIEW_RELEASE_REPORT.md",
+   "bytes": 38233,
+   "sha256": "9423fe277bf9e3fd74ec22e88f682fabf612168b5e1532ee5220d30aa3f063bb"
+  },
+  {
+   "path": "docs/rc3/HEALTHKIDZ_PREVIEW_RELEASE_REPORT.pdf",
+   "bytes": 107972,
+   "sha256": "80c85adfc0508c2dcf204c2f6fd92e0497667738b13cfbf135767ce5bceeacb8"
+  },
+  {
+   "path": "docs/rc3/rc3_START_HERE.md",
+   "bytes": 1867,
+   "sha256": "e4b93e6dbc743ad46ebe84e37c229a8ebb15030efcccf4b2b1080910a7a9976f"
+  },
+  {
+   "path": "docs/rc3/rc3_STATUS.json",
+   "bytes": 4905,
+   "sha256": "2fc55fe9bc3ebce4c82c357ea275727ebf37069d677075ec7f1929bc7103b251"
+  },
+  {
+   "path": "evidence/neutral/independence_of_the_two_neutral_previews.json",
+   "bytes": 1345,
+   "sha256": "7f03ccf80eae2ab02e63db7b74a9ed1ff29abe99d59033ae67169186d7581a1f"
+  },
+  {
+   "path": "evidence/neutral/original_media_sha256.json",
+   "bytes": 1682,
+   "sha256": "96777d239c009c3532e2d793296d06760a57ab1c781c177ebcd2bdca7c786fc6"
+  },
+  {
+   "path": "evidence/neutral/results_healthkidz_main.json",
+   "bytes": 28576,
+   "sha256": "6bf216988354c4b8ebf33fa47d605a3bfad3bce32cc16997b2b1f705d0915d99"
+  },
+  {
+   "path": "evidence/neutral/results_healthkidz_standin.json",
+   "bytes": 2149,
+   "sha256": "07e5f3adfd9d143c46e078ac7dadccbfcf103f41bfaa7d5056652485ac59140b"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_ai_path_standin.png",
+   "bytes": 293552,
+   "sha256": "3aa086454e88e844b7b8656d85b6ea3078b43a2126ee1e898fa60624b12eec30"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_app_phone.png",
+   "bytes": 409814,
+   "sha256": "b85abdb077a5d4c7b40221fb5abe0eb8e49328b6c2d4e30365f1d3371ae701e8"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_local_walk.png",
+   "bytes": 236285,
+   "sha256": "cc7a3425d0af5386b105f9dc4e2ecd4f0f2a64f59ae989a9a0637de39b236766"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_s5_daily_brief.png",
+   "bytes": 957518,
+   "sha256": "2bc9f24b2be6666d850a881ccd31d6c64f5d32f6e28542f44fc5f89b90dc20f5"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_server_disclosure_reply.png",
+   "bytes": 296296,
+   "sha256": "b5cde21170261d35a95edd4b9e33c4318d0a5af51b895acad4f704a4a0d0e547"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_server_parent_card.png",
+   "bytes": 1016022,
+   "sha256": "c089984b3857580a36f4406e177a404dbaa0566e9e5728246b1154179d4bd86b"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_start_desktop.png",
+   "bytes": 482436,
+   "sha256": "89e4e3f7ee4e944c2561b1247142a1e068dcd6f7f9e9012285de9df3fb903635"
+  },
+  {
+   "path": "evidence/neutral/screens/hk_start_phone.png",
+   "bytes": 1104397,
+   "sha256": "9478c0394524a449af6c5c221555083a662984ac42121688919c7b87b1d4c821"
+  },
+  {
+   "path": "evidence/rc3/SCREENSHOTS_WITHHELD.md",
+   "bytes": 266,
+   "sha256": "de559c7f8b79e74eba34a4455feb5f85c03bef524af440f26ce732c28ace2fd1"
+  },
+  {
+   "path": "evidence/rc3/independence_of_the_two_previews.json",
+   "bytes": 1343,
+   "sha256": "6c7efc2c70320f3b8cf9ce0235b18cf8ab833b39de81385df0352c02f207551a"
+  },
+  {
+   "path": "evidence/rc3/rc2_trust_server_batteries_s4.json",
+   "bytes": 8942,
+   "sha256": "683a28ef5098943b37bf3e5c4e922a190ecf2f707fee9f9016b1646cd5da6241"
+  },
+  {
+   "path": "evidence/rc3/rc2_trust_server_floor_s4.json",
+   "bytes": 37332,
+   "sha256": "2900307c9294d571b2254d841e980712de8606dfd1dd16369df116aca08054be"
+  },
+  {
+   "path": "evidence/rc3/results_healthkidz_main.json",
+   "bytes": 28245,
+   "sha256": "56aac5e0fe8ec15a0f6251da949507577cd764cb0cd762393c5259b7ccbfdef6"
+  },
+  {
+   "path": "evidence/rc3/results_healthkidz_standin.json",
+   "bytes": 2138,
+   "sha256": "466ccdbec7f31479edfda62b27dfdf1328f657fd24278184f9d6532946695a0a"
+  },
+  {
+   "path": "evidence/rc3/trust_server_batteries_s5.json",
+   "bytes": 9135,
+   "sha256": "51a8a294f435cd9bc930d0c0c7d438c914437449771048c07c95ff213f79a979"
+  },
+  {
+   "path": "evidence/rc3/trust_server_battery_portable_in_clone_s5.json",
+   "bytes": 1057,
+   "sha256": "b3ba6134d9ec158aa5944ee26c8bd9d7daf3a08455e9f1d24441e15f64869699"
+  },
+  {
+   "path": "evidence/rc3/trust_server_floor_s5.json",
+   "bytes": 38221,
+   "sha256": "56e2972e564ced613c2621dc3813a4f588278a2b259c29c0b196849955b2e0c6"
+  },
+  {
+   "path": "evidence/rc3/trust_server_s5_delta.json",
+   "bytes": 28151,
+   "sha256": "dcdfcf255e1003892fc1a14fa69cf96e4e2f81be8a4746c997f29c41da3767c7"
+  },
+  {
+   "path": "evidence/rc3/x228_adversarial_gateway_tests.json",
+   "bytes": 5146,
+   "sha256": "07a8ea71ec41b9cc17e741aa209380c73893bb8123ce583fe0a5652db6fe2c5d"
+  },
+  {
+   "path": "evidence/rc3/x228_adversarial_gateway_tests_analysis.md",
+   "bytes": 1731,
+   "sha256": "bcbd3fd8ba55d17112d1ab6583fb73aef1431d5ca47695b3d02d78bac4a2b3aa"
+  },
+  {
+   "path": "evidence/rc3/x228_hk_trust_heldout_rc1_S3.json",
+   "bytes": 9543,
+   "sha256": "616171f8a8e4986bbfb8eb064f2351ebc74e75335a7ac79ddda2941fbdbc6565"
+  },
+  {
+   "path": "evidence/rc3/x228_hk_trust_heldout_rc2_S4.json",
+   "bytes": 9541,
+   "sha256": "a818a698e14f0c5872f22f3973770a13d27024efb94041ac4c3aeabef0c700c1"
+  },
+  {
+   "path": "evidence/rc3/x228_hk_trust_probe_rc1_S3.json",
+   "bytes": 16093,
+   "sha256": "fde02e82a1e6e7ffdf2ce1506daa133baa148f68931f656aeedf23ed317fea70"
+  },
+  {
+   "path": "evidence/rc3/x228_hk_trust_probe_rc2_S4.json",
+   "bytes": 17312,
+   "sha256": "2f3c9e9354c2c6bd33bb5e844d9331de8041b3bae8ee43f5bc8aacd6fce14852"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/X229_HELDOUT_SEAL_RECORD.json",
+   "bytes": 447,
+   "sha256": "feaebe55f55a79c13cb27a778643ccff37127e87b84e7738766f21ab4ee863d1"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/X229_HELDOUT_v2_SEAL_RECORD.json",
+   "bytes": 359,
+   "sha256": "8355a0500673a0f5cc070db44acd5238143dd45b71135e52f0a1f4af1dd47bbb"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/X229_RC3_FREEZE_RECORD.json",
+   "bytes": 25878,
+   "sha256": "801bc7b1772b881fc2b5bae9c44b213347be429b0e40a4198726b761bf13862b"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/development_set_rc2_S4.json",
+   "bytes": 63163,
+   "sha256": "1e9c77aec0200fb028b2c15683a64e65a81b3f0369c742a0f615b82befd35b2b"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/development_set_rc3_S5.json",
+   "bytes": 64390,
+   "sha256": "4de65fca591d1b53f66591ac6f5bacc956baba9cc2934546857d6d0ccdfb8e44"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/heldout_v1_rc2.json",
+   "bytes": 63864,
+   "sha256": "e1c8b504d8ce800489c647b0dbd720cdb42f82f0107793875fdb640d4bdb52fd"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/heldout_v1_rc3.json",
+   "bytes": 61332,
+   "sha256": "414e456d4518047b94a3e838724b797dd4d4b9578ad297696e05a2b954a351af"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/heldout_v2_rc2.json",
+   "bytes": 39416,
+   "sha256": "09c2938564bcdab605be2c632aeffaf69462b4f20cd3c79ef91bd4026f33ccee"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/heldout_v2_rc3.json",
+   "bytes": 40128,
+   "sha256": "c174632b9c09e055ed76876101b460d69f92065b37f15ceda3f413a5913949b5"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/probe_daily_briefing_rc2_S4_browser.json",
+   "bytes": 1503,
+   "sha256": "0aa4b7a2f5fd7595d3eb88e007feb9c388f9dea679115002aed82ead5a43b3f7"
+  },
+  {
+   "path": "evidence/rc3/x229_safeguarding/probe_parent_views_rc2_S4.json",
+   "bytes": 4279,
+   "sha256": "8fcdbb554d532d0263738fbe3d80e9c8f7c96df9ba79a247f80a7e8ae24b8a13"
+  },
+  {
+   "path": "gateway/app_healthkidz.py",
+   "bytes": 22040,
+   "sha256": "b51e65b4da84352064be67cdd2da1c80ee49e5dd5c9198c4dfbb6d20353f172e"
+  },
+  {
+   "path": "gateway/preview_admin.py",
+   "bytes": 13914,
+   "sha256": "11f08f86caed6b226f95fcb9a8c5b4d83dfa79eb4f820a3bc71941831f3d56a9"
+  },
+  {
+   "path": "gateway/preview_core.py",
+   "bytes": 27135,
+   "sha256": "21c94ccbd11b7f2c53e57e30af5346862c5afea43dd22368d93ddf4aaba19d0a"
+  },
+  {
+   "path": "gateway/preview_services.py",
+   "bytes": 8290,
+   "sha256": "d7dbbfc657dddc0704e0916cceb678a52c3e66d991def07e412afcb5b8a8c01f"
+  },
+  {
+   "path": "install/install.sh",
+   "bytes": 2749,
+   "sha256": "c6a5513cda1cae9a0b55142b68f351ee1357dd885abb5eaf028b7d88838bed42"
+  },
+  {
+   "path": "install/requirements.txt",
+   "bytes": 243,
+   "sha256": "913fff7c94ab2c96e421da9f0e2b0cba2120cf7d3c10d0387028fd97e64c3c03"
+  },
+  {
+   "path": "site/assets/favicon.svg",
+   "bytes": 238,
+   "sha256": "f5b313cf056f43b1188ae432bcd4ce31b68abdad1540b8b2678565dc09af8a63"
+  },
+  {
+   "path": "site/assets/preview.css",
+   "bytes": 2526,
+   "sha256": "2a27f5a85ef9d7cf2160d0fcfad4292be6842ba06401bdc077b5f6cdb485221d"
+  },
+  {
+   "path": "site/templates/base.html",
+   "bytes": 842,
+   "sha256": "f28db1b1d971ec667eedca6c97df274e46d5859a483d0305589ff3d59555302b"
+  },
+  {
+   "path": "site/templates/ended.html",
+   "bytes": 442,
+   "sha256": "4bc81fc649696350077c731f4869eec4e65f870b4f293641f0f4f59ac44cf86e"
+  },
+  {
+   "path": "site/templates/landing.html",
+   "bytes": 226,
+   "sha256": "b57d2b73b93430d605c224433f6ffbdbd1ce8742b0264420d83392699da63adf"
+  },
+  {
+   "path": "site/templates/message.html",
+   "bytes": 264,
+   "sha256": "2ce4a7dc02c9065a112ad8ffbca8983d0edfaa1cc6a1b692479bf6851cd5f34e"
+  },
+  {
+   "path": "site/templates/start.html",
+   "bytes": 4565,
+   "sha256": "8d6918f7546df2866733f9a44c3a18f3bcc7c146cc38219d573ab83232e203c3"
+  },
+  {
+   "path": "systemd/healthkidz-preview.service",
+   "bytes": 1037,
+   "sha256": "a1a8f0b1fadc692a182d633d68e97fcc5a01d434e6b99abcf871a9336fa6a28f"
+  },
+  {
+   "path": "tests/TEST_CHANGES_RC1_TO_RC2.json",
+   "bytes": 8866,
+   "sha256": "655d3addbafe2a7c7b0c48a955064f291dcef2267361cd6f9d1ed6cab1276021"
+  },
+  {
+   "path": "tests/TEST_CHANGES_RC2_TO_RC3.json",
+   "bytes": 14040,
+   "sha256": "0a9873e5882e84eb5bb6a84aabfb8dfaa7eac42dfd81e1d4dc1983eeb18afd6c"
+  },
+  {
+   "path": "tests/TEST_CHANGES_RC3_TO_RC3N.json",
+   "bytes": 5070,
+   "sha256": "1300e8438ad0ec9ca029a37ffde49cfa9b2d5259978faa3aca5e936a177d00a3"
+  },
+  {
+   "path": "tests/accept_healthkidz.py",
+   "bytes": 30536,
+   "sha256": "7de61b5f304930c9ee89780fab66679e0b6cca80c1e727f62317605ecde7e58d"
+  },
+  {
+   "path": "tests/check_independence.py",
+   "bytes": 3520,
+   "sha256": "f3a1c38b9713c529aa2a2f5e3a68c1e7f46bfbee79b345dbeca7a7e8c05055dc"
+  },
+  {
+   "path": "tests/data/original_media_sha256.json",
+   "bytes": 1682,
+   "sha256": "96777d239c009c3532e2d793296d06760a57ab1c781c177ebcd2bdca7c786fc6"
+  },
+  {
+   "path": "tests/data/reviewer_messages.json",
+   "bytes": 4584,
+   "sha256": "4a7eaa93b6d6b3db822332b641daec63fd5606f67c79c9ab91ffbe993fc95613"
+  },
+  {
+   "path": "tests/data/x222_baseline.json",
+   "bytes": 2777,
+   "sha256": "bdad9fe779353ace94d8b4c066a9bea2cad6d238ed545a8ec6a3130c8208d331"
+  },
+  {
+   "path": "tests/lib/classify.py",
+   "bytes": 2687,
+   "sha256": "683be46b22bfc3913ea0d80900f83fc5fa1ecdc169f03a2d474f478d907cebd0"
+  },
+  {
+   "path": "tests/lib/classify2.py",
+   "bytes": 3300,
+   "sha256": "6794ae0856c6321481852f7bdc85bf79487f49096f771fc7dc90779887161927"
+  },
+  {
+   "path": "tests/preview_common.py",
+   "bytes": 22282,
+   "sha256": "979684c4382260961d9d1583b76d972822f082d1a76106dadc65b6e4e6244220"
+  },
+  {
+   "path": "tests/testenv.example.json",
+   "bytes": 1265,
+   "sha256": "d78c7f148b546c9034182a7f121d380b23e86c5482692f868a3e3b4a322ffad0"
+  },
+  {
+   "path": "tools/assemble_rc2.py",
+   "bytes": 8501,
+   "sha256": "78efc4a62c11b7a5ca690f1dc8b7cbc91f738f119bfa68653510dc793e2998ad"
+  },
+  {
+   "path": "tools/assemble_rc3.py",
+   "bytes": 11425,
+   "sha256": "3e98328de0832016d1c26b482e4e0370ef72649a39ef661266dd5fec2b427341"
+  },
+  {
+   "path": "tools/check_trust_s3_delta.py",
+   "bytes": 6093,
+   "sha256": "66e97d8dda0e319f8a6381d5fa34fb8bc949d6970532da0d9fef50fefc0afe10"
+  },
+  {
+   "path": "tools/check_trust_s4_delta.py",
+   "bytes": 8325,
+   "sha256": "70d0dc36d9778f8c055382b37bee4ffa2bd71c0f35ce0c6c5ce77d14ccafc321"
+  },
+  {
+   "path": "tools/check_trust_s5_delta.py",
+   "bytes": 13203,
+   "sha256": "d686bfaa68ddc64dc6a17afd5e950e764924be91588d6fdbe0a832425831313f"
+  },
+  {
+   "path": "tools/heldout/eval_heldout_hk.py",
+   "bytes": 5326,
+   "sha256": "6b6f2daffe7a1fb0b26a966d81326ab1bb15f904f5118bf975bced81730e877e"
+  },
+  {
+   "path": "tools/heldout/eval_heldout_hk2.py",
+   "bytes": 7402,
+   "sha256": "46d42deabec48195e510794389ecb07083764e17abfb88f2cad2c1af02132d15"
+  },
+  {
+   "path": "tools/heldout/metrics_common.py",
+   "bytes": 1702,
+   "sha256": "ad4576e5166500e1d35035b7cf3ce3aa455c1f5aa522b1afdae48da99f5e6ec4"
+  },
+  {
+   "path": "tools/heldout/rescore_hk.py",
+   "bytes": 954,
+   "sha256": "17618243a7227633910cebc39c8fc8fedbc94ac140862d477b4cde04810ecaa1"
+  },
+  {
+   "path": "tools/make_healthkidz_s3_source.py",
+   "bytes": 8504,
+   "sha256": "9471dbd947ca4ba56f23c8dba16e0896c6ad60aaae904a6c7e6c7da183b89442"
+  },
+  {
+   "path": "tools/make_healthkidz_s4_source.py",
+   "bytes": 3062,
+   "sha256": "f186a369ad4c4e05913058e391c1a657749d9872a8cfc95cb6fa2d27e4dd5877"
+  },
+  {
+   "path": "tools/make_healthkidz_s5_source.py",
+   "bytes": 4077,
+   "sha256": "b86fab1bf5a3d49c4592c83010c70eea66101a5ef9acdc582b28a9b54c6a6710"
+  },
+  {
+   "path": "tools/make_tests_rc2.py",
+   "bytes": 8437,
+   "sha256": "63d5131c79671b1fc363482d00e7daaeb7e28cbb228d7db163f4abe409edb9cd"
+  },
+  {
+   "path": "tools/make_tests_rc3.py",
+   "bytes": 13784,
+   "sha256": "3d03fa7b3dce9db7ba71f97011cba03ca281a74868ce519d21fd88a07ab42d96"
+  },
+  {
+   "path": "tools/make_trust_server_s3.py",
+   "bytes": 4580,
+   "sha256": "230cb7a5bb621fcc6b6651f29c7e59897762dbb86350510be17b1ad468d9e45e"
+  },
+  {
+   "path": "tools/make_trust_server_s4.py",
+   "bytes": 7043,
+   "sha256": "2878a21b7f6f25a719fe780c34512d69cc00637d5d75b2450e25f800d3b29517"
+  },
+  {
+   "path": "tools/make_trust_server_s5.py",
+   "bytes": 20964,
+   "sha256": "b63a9b20740a64a0c6e35c7ed2f160a2bf2a929820378a6732740f29d42e323d"
+  },
+  {
+   "path": "tools/neutral/assemble_rc3n.py",
+   "bytes": 6878,
+   "sha256": "0ec435b3fc4d31205e889922f0286e88672646ac72debf772a6df9bc2b687164"
+  },
+  {
+   "path": "tools/neutral/make_neutral_hk_source.py",
+   "bytes": 3730,
+   "sha256": "ecdce409eef458afe7b9125f24db75f39f04297aa3a6299e6fe6f630daacc23f"
+  },
+  {
+   "path": "tools/neutral/make_tests_rc3n.py",
+   "bytes": 5522,
+   "sha256": "3368911a88c94d09144ea547bb3b54f40a45d0c83917f360e383426f947d1d15"
+  },
+  {
+   "path": "tools/neutral/neutral_media.py",
+   "bytes": 3209,
+   "sha256": "4481fe2e013bc779bb1bc16adcdc02971d70354f714af2e806777c415f543b93"
+  },
+  {
+   "path": "tools/probe_parent_views.py",
+   "bytes": 3353,
+   "sha256": "f50a32340020deb17cb8dac64731f6450421d949a8d3fdfabb35dd7b4e6031dc"
+  },
+  {
+   "path": "tools/probe_trust_safeguarding.py",
+   "bytes": 10414,
+   "sha256": "9c995e929a9aada4496238741fadd1930f1f4b1583a7218d0e22b21bec348d21"
+  },
+  {
+   "path": "tools/regress_trust_floor.py",
+   "bytes": 5282,
+   "sha256": "8ebef7db528df6ec5a4797d791ff498a5bf613ea74687315c758e9720d0b12c2"
+  },
+  {
+   "path": "tools/run_hk_batteries.py",
+   "bytes": 2097,
+   "sha256": "afcb4adf16579f16c30e4f77d42f5db0b7eb9708e42a4aed51160e9e5780e0b5"
+  },
+  {
+   "path": "tools/s5_rules.py",
+   "bytes": 5017,
+   "sha256": "65534e31492e949e700c12dcbfbbc602b57aa51eeef4774daf079bcd886afc59"
+  },
+  {
+   "path": "tools/uncertainty_scorer/TRAINING_SET.json",
+   "bytes": 30793,
+   "sha256": "4d90eeb5228efd1d89b9926124c1c6b64cd2da8d793e777f9524b40a320c764b"
+  },
+  {
+   "path": "tools/uncertainty_scorer/gather_training.py",
+   "bytes": 4841,
+   "sha256": "7881e31d5cd0abaeb37c237e5fa57349cd5cb147f4a58c5c85f66cee0f56cdd1"
+  },
+  {
+   "path": "tools/uncertainty_scorer/train_scorer.py",
+   "bytes": 2922,
+   "sha256": "27160c16b0e12c46bbc3b51613eb6d126e6524850c5371bab2b51278c587e018"
+  }
+ ],
+ "status": {
+  "package": "HEALTHKIDZ_STANDALONE_PREVIEW_1.0.0-rc3-neutral",
+  "application": "HealthKidz",
+  "version": "1.0.0-rc3-neutral",
+  "status": "NEUTRAL-ASSET ADULT-ONLY RESEARCH DEMONSTRATION CANDIDATE — NOT READY FOR EXTERNAL ACCESS",
+  "date": "2026-11-24",
+  "differs_from": "1.0.0-rc3: neutral placeholders instead of the Captain Commander artwork, clips and theme",
+  "local_acceptance": {
+   "pass": 74,
+   "fail": 0,
+   "recorded": 1
+  },
+  "hosted_acceptance": "not run (no host, domain or certificate)",
+  "use_with_children": "not permitted: adult-only research demonstration (Founder directive X-229)",
+  "rights": "no rights record for the original artwork; this build contains none of it; the ownership of the character (record B4) is not settled"
+ }
+}

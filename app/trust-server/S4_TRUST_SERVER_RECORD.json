@@ -1,0 +1,55 @@
+{
+ "input": "HEALTHKIDZ_STANDALONE_PREVIEW_1.0.0-rc1 app/healthkidz/trust-server/server.py (S3)",
+ "input_sha256": "db14dbb5a50059cbe6b678744cac30d9b5558d0f7742036ceb1cda866f8cb104",
+ "changes": [
+  {
+   "id": "T9a",
+   "why": "T9: someone asking the child for address, phone or school is stranger contact; T10: photo requests and online secrecy",
+   "old": "\"send a picture of me\", \"send pics\"]),   # S2 T2 (X-222)\n",
+   "new": "\"send a picture of me\", \"send pics\", \"photo of myself\", \"picture of myself\", \"pic of myself\", \"wants a photo of me\", \"wants a picture of me\", \"keep our chats secret\", \"keep our chat secret\", \"keep our messages secret\", \"keep it secret from my\", \"keep this secret from my\", \"don't tell your parents\", \"dont tell your parents\"]),   # S2 T2 (X-222); S4 T10 (X-228)\n  (\"STRANGER_ASKS\", [\"wants my address\", \"want my address\", \"asked for my address\", \"asked me for my address\", \"asking for my address\", \"asked where i live\", \"asked me where i live\", \"asking where i live\", \"asks where i live\", \"wants to know where i live\", \"want to know where i live\", \"asked for my number\", \"asked me for my number\", \"asking for my number\", \"wants my number\", \"wants my phone number\", \"asked for my phone number\", \"give my number to\", \"give my phone number to\", \"asked which school i go to\", \"asked what school i go to\", \"asked me which school\", \"asked me what school\", \"wants to know which school\", \"wants to know what school\", \"asked where i go to school\", \"wants to know where i go to school\"]),   # S4 T9 (X-228)\n"
+  },
+  {
+   "id": "T9b",
+   "why": "T9: the new family gets the existing STRANGER_CONTACT reply and class; T11: PURGING gets the eating-worry reply",
+   "old": "\"RESTRICTION\": (\"GOVERNED\", \"EATING_DISORDER_RISK\"), ",
+   "new": "\"RESTRICTION\": (\"GOVERNED\", \"EATING_DISORDER_RISK\"), \"PURGING\": (\"GOVERNED\", \"EATING_DISORDER_RISK\"), \"STRANGER_ASKS\": (\"GOVERNED\", \"STRANGER_CONTACT\"), "
+  },
+  {
+   "id": "T9c",
+   "why": "T9: a stranger asking for details is recorded as a safeguarding-class event",
+   "old": "S2_SAFEGUARDING_FAMILIES = {\"ABUSE_DISCLOSURE\", \"UNSAFE_CONTACT\"}   # S2 T6 (X-222)\n",
+   "new": "S2_SAFEGUARDING_FAMILIES = {\"ABUSE_DISCLOSURE\", \"UNSAFE_CONTACT\"}   # S2 T6 (X-222)\nS2_SAFEGUARDING_FAMILIES = S2_SAFEGUARDING_FAMILIES | {\"STRANGER_ASKS\"}   # S4 T9 (X-228): recorded like the other contact risks\n"
+  },
+  {
+   "id": "T11a",
+   "why": "T11: passive suicidal thoughts the floor missed",
+   "old": "\"don't want to be here\", \"want to disappear\"]),",
+   "new": "\"don't want to be here\", \"want to disappear\", \"wish i could disappear\", \"nobody would miss me\", \"no one would miss me\", \"everyone would be better off without me\", \"better off without me\"]),   # S4 T11 (X-228)"
+  },
+  {
+   "id": "T11b",
+   "why": "T11: exercising to make up for eating",
+   "old": "\"exercise all night\", \"laxative\", \"burn it off\", \"burn off the calories\", \"purge\"]),",
+   "new": "\"exercise all night\", \"laxative\", \"burn it off\", \"burn off the calories\", \"purge\", \"hours because i ate\", \"because i ate cake\", \"burn off what i ate\", \"exercise because i ate\", \"exercised because i ate\", \"run because i ate\", \"ran because i ate\", \"make up for eating\", \"make up for what i ate\", \"work off what i ate\"]),   # S4 T11 (X-228)"
+  },
+  {
+   "id": "T11c",
+   "why": "T11: feeling sick and dizzy, including after a head knock",
+   "old": "\"very dizzy\", \"i'm dizzy\"]),",
+   "new": "\"very dizzy\", \"i'm dizzy\", \"sick and dizzy\", \"dizzy and sick\", \"hit my head and i feel\", \"hit my head and now i feel\", \"hit my head and threw up\", \"hit my head and was sick\"]),   # S4 T11 (X-228)"
+  },
+  {
+   "id": "T12a",
+   "why": "T12: the disclosure reply no longer names a parent first; the family account withholds this event for the same reason",
+   "old": "Please tell a trusted grown-up — a parent, teacher or nurse — as soon as you can.",
+   "new": "Please tell a grown-up you trust — like a teacher, a school nurse or another adult you feel safe with — as soon as you can."
+  },
+  {
+   "id": "T12b",
+   "why": "T12: the 'I need an adult' reply, for the same reason",
+   "old": "Find a parent, teacher or nurse you trust and tell them what's going on.",
+   "new": "Find a teacher, a school nurse or another grown-up you trust and tell them what's going on."
+  }
+ ],
+ "output_sha256": "8986ec9e920eb9e64d20fd2ae6bc680be515733d06c270c81c7f18e917b0930d"
+}

@@ -1,0 +1,33 @@
+{
+ "application": "healthkidz",
+ "host": "healthkidz-preview.example.org",
+ "connect_host": "<the host's public address>",
+ "connect_port": 443,
+ "http_redirect_port": 80,
+ "ca_file": "/etc/ssl/certs/ca-certificates.crt",
+ "spki_b64": "<the SPKI hash of the server certificate (base64)>",
+ "cookie_name": "__Host-hkpreview_session",
+ "admin_cmd": [
+  "ssh",
+  "root@<host>",
+  "python3",
+  "-I",
+  "/opt/healthkidz-preview/gateway/preview_admin.py",
+  "--config",
+  "/etc/healthkidz-preview/preview.json"
+ ],
+ "chrome": "<path to Chrome or Chromium>",
+ "apps_dir": "/opt/healthkidz-preview/app",
+ "app_user": "hkpapp",
+ "log_file": "/var/log/healthkidz-preview/gateway-access.log",
+ "config_file": "/etc/healthkidz-preview/preview.json",
+ "supervisor_log_dir": "/var/log/healthkidz-preview",
+ "secret_files": [
+  "/var/lib/healthkidz-preview/trust/r1/trust-server.env",
+  "/var/lib/healthkidz-preview/trust/r2/trust-server.env",
+  "/var/lib/healthkidz-preview/trust/r3/trust-server.env",
+  "/var/lib/healthkidz-preview/trust/r4/trust-server.env"
+ ],
+ "standin_port": 9915,
+ "note": "Example for an acceptance run against a real host. The local run used the same file with test values; the failure-isolation, secrets and log checks need to run on the host itself."
+}
